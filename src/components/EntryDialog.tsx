@@ -49,6 +49,7 @@ export function EntryDialog({ entry, onClose }: { entry?: Entry; onClose: () => 
   const [date, setDate] = useState(() => entry?.date ?? today())
   const [creator, setCreator] = useState(() => entry?.creator ?? loadLastUsed().creator ?? user?.displayName ?? '')
   const [description, setDescription] = useState(entry?.description ?? '')
+  const [prompt, setPrompt] = useState('')
   const [location, setLocation] = useState(() => entry?.location ?? loadLastUsed().location ?? '')
   const [progress, setProgress] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -94,12 +95,12 @@ export function EntryDialog({ entry, onClose }: { entry?: Entry; onClose: () => 
   }
 
   const handleGenerate = async () => {
-    const prompt = description.trim()
-    if (!prompt || busy) return
+    const trimmedPrompt = prompt.trim()
+    if (!trimmedPrompt || busy) return
     setError(null)
     setGenerating(true)
     try {
-      setGeneratedFile(await generateImage(prompt))
+      setGeneratedFile(await generateImage(trimmedPrompt))
     } catch (generationError) {
       console.error('Generation failed', generationError)
       setError(generationError instanceof Error ? generationError.message : String(generationError))
@@ -190,8 +191,8 @@ export function EntryDialog({ entry, onClose }: { entry?: Entry; onClose: () => 
                 <div className="mb-3 flex items-start gap-3 rounded-xs border-2 border-cocoa/30 bg-parchment/40 px-3 py-2 transition focus-within:border-ember focus-within:bg-cream" title="יצירת תמונה">
                   <Sparkles className="mt-1 h-5 w-5 shrink-0 text-ember" aria-label="יצירת תמונה" />
                   <textarea
-                    value={description}
-                    onChange={(event) => setDescription(event.target.value)}
+                    value={prompt}
+                    onChange={(event) => setPrompt(event.target.value)}
                     maxLength={2000}
                     rows={2}
                     placeholder="תיאור לתמונה שתיווצר…"
@@ -210,7 +211,7 @@ export function EntryDialog({ entry, onClose }: { entry?: Entry; onClose: () => 
                       title="יצירה"
                       aria-label="יצירה"
                       onClick={handleGenerate}
-                      disabled={!description.trim() || busy}
+                      disabled={!prompt.trim() || busy}
                       className="flex h-16 w-16 items-center justify-center rounded-full bg-honey text-night shadow-lantern transition hover:bg-ember hover:text-cream disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
                     >
                       <Sparkles className="h-7 w-7" aria-hidden="true" />
@@ -222,7 +223,7 @@ export function EntryDialog({ entry, onClose }: { entry?: Entry; onClose: () => 
                     <button
                       type="button"
                       onClick={handleGenerate}
-                      disabled={!description.trim() || busy}
+                      disabled={!prompt.trim() || busy}
                       className="flex items-center gap-2 rounded-full bg-honey px-4 py-1.5 text-sm text-night transition hover:bg-ember hover:text-cream disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <RefreshCw className="h-4 w-4" aria-hidden="true" />
@@ -263,19 +264,17 @@ export function EntryDialog({ entry, onClose }: { entry?: Entry; onClose: () => 
         )}
 
         <div className="mt-4">
-          {(entry || mode === 'upload') && (
-            <Field icon={PenLine} label="תיאור">
-              <textarea
-                value={description}
-                onChange={(event) => setDescription(event.target.value)}
-                maxLength={2000}
-                rows={2}
-                placeholder="…"
-                disabled={busy}
-                className={`${inputClass} resize-none`}
-              />
-            </Field>
-          )}
+          <Field icon={PenLine} label="תיאור">
+            <textarea
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              maxLength={2000}
+              rows={2}
+              placeholder="תיאור"
+              disabled={busy}
+              className={`${inputClass} resize-none`}
+            />
+          </Field>
           <div className="flex items-start gap-3 border-b border-cocoa/15 py-2" title="תאריך">
             <CalendarDays className="mt-1 h-5 w-5 shrink-0 text-ember" aria-label="תאריך" />
             <Popover
