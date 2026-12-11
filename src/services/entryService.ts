@@ -10,11 +10,15 @@ import {
   serverTimestamp,
   updateDoc,
 } from 'firebase/firestore'
+import { httpsCallable } from 'firebase/functions'
 import { deleteObject, getDownloadURL, ref, uploadBytesResumable } from 'firebase/storage'
-import { db, storage } from './firebase'
+import { db, functions, storage } from './firebase'
 import type { Entry, EntryInput } from '../types/entry'
 
 const entriesCollection = collection(db, 'entries')
+const generateImageCallable = httpsCallable<{ description: string }, { image: string }>(functions, 'generateImage', {
+  timeout: 300000,
+})
 
 export function subscribeToEntries(onChange: (entries: Entry[]) => void, onError: (error: Error) => void) {
   return onSnapshot(
@@ -68,4 +72,10 @@ export async function deleteEntry(entry: Entry) {
   await deleteObject(ref(storage, entry.storagePath)).catch((error) =>
     console.warn('Failed to delete image file', entry.storagePath, error),
   )
+}
+
+export async function generateImage(description: string): Promise<File> {
+  const { data } = await generateImageCallable({ description })
+  const bytes = Uint8Array.from(atob(data.image), (char) => char.charCodeAt(0))
+  return new File([bytes], 'generated.jpg', { type: 'image/jpeg' })
 }
