@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Varela Round', sans-serif;
+  --font-hand: 'Amatic SC', cursive;
+
+  --color-night: #121637;
+  --color-dusk: #3b2d5c;
+  --color-plum: #6b3a63;
+  --color-ember: #e2743b;
+  --color-honey: #f2b45a;
+  --color-cream: #fbf1df;
+  --color-parchment: #f3e2c3;
+  --color-cocoa: #4a2e22;
+  --color-berry: #a8322d;
+  --color-blush: #f4a6a0;
+  --color-moss: #5c6b3a;
+
+  --shadow-glow: 0 0 0 1px rgba(242, 180, 90, 0.25), 0 12px 40px -8px rgba(226, 116, 59, 0.55);
+  --shadow-lantern: 0 0 24px 4px rgba(242, 180, 90, 0.55);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+body {
+  @apply min-h-screen bg-night font-sans text-cocoa antialiased;
+}
+
+.sky {
+  background: linear-gradient(
+    180deg,
+    #121637 0%,
+    #232454 28%,
+    #4b3062 50%,
+    #8e4459 70%,
+    #d9774a 88%,
+    #f3b765 100%
+  );
+}
+
+.plaid {
+  background-color: #a8322d;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(251, 241, 223, 0.5) 0 3px, transparent 3px 16px),
+    repeating-linear-gradient(0deg, rgba(251, 241, 223, 0.5) 0 3px, transparent 3px 16px),
+    repeating-linear-gradient(90deg, rgba(18, 22, 55, 0.35) 0 8px, transparent 8px 32px),
+    repeating-linear-gradient(0deg, rgba(18, 22, 55, 0.35) 0 8px, transparent 8px 32px);
+}
+
+.knit {
+  background-color: #fbf1df;
+  background-image:
+    radial-gradient(circle at 50% 0, rgba(74, 46, 34, 0.07) 30%, transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(74, 46, 34, 0.07) 30%, transparent 32%);
+  background-size: 10px 8px;
+}
+
+.glow-text {
+  text-shadow:
+    0 0 12px rgba(242, 180, 90, 0.7),
+    0 0 32px rgba(226, 116, 59, 0.45);
+}
+
+.glow-icon {
+  filter: drop-shadow(0 0 6px rgba(242, 180, 90, 0.7)) drop-shadow(0 0 16px rgba(226, 116, 59, 0.45));
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-28deg) scaleX(0.2);
+  }
+  6% {
+    opacity: 1;
+  }
+  14% {
+    opacity: 0;
+    transform: translate(-45vw, 24vw) rotate(-28deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-45vw, 24vw) rotate(-28deg) scaleX(1);
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(4vw, 20vh, 0) rotate(120deg);
+  }
+  50% {
+    transform: translate3d(-3vw, 50vh, 0) rotate(220deg);
+  }
+  75% {
+    transform: translate3d(5vw, 80vh, 0) rotate(320deg);
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0) rotate(420deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  40% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.7;
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-shoot {
+  animation: shoot 11s ease-out infinite;
+}
+
+.animate-fall {
+  animation: fall linear infinite;
+}
+
+.animate-flicker {
+  animation: flicker 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-shoot,
+  .animate-fall,
+  .animate-flicker {
+    animation: none;
+  }
+}
+
+.rdp-root {
+  --rdp-accent-color: var(--color-ember);
+  --rdp-accent-background-color: color-mix(in oklab, var(--color-honey) 35%, transparent);
+  --rdp-today-color: var(--color-berry);
+  --rdp-day-height: 2.4rem;
+  --rdp-day-width: 2.4rem;
+  --rdp-day_button-height: 2.2rem;
+  --rdp-day_button-width: 2.2rem;
+  --rdp-range_start-color: var(--color-cream);
+  --rdp-range_end-color: var(--color-cream);
+  --rdp-nav_button-height: 2rem;
+  --rdp-nav_button-width: 2rem;
+  font-size: 0.9rem;
+}
+
+.rdp-root .rdp-caption_label {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.rdp-root .rdp-weekday {
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--color-cocoa) 60%, transparent);
+}
+
+.rdp-root .rdp-selected {
+  font-size: inherit;
+}
+
+.rdp-root .rdp-day_button:hover {
+  background-color: color-mix(in oklab, var(--color-honey) 25%, transparent);
+}
+
+.rdp-root .rdp-selected:not(.rdp-range_middle) .rdp-day_button {
+  border-color: var(--color-ember);
+  background-color: var(--color-ember);
+  color: var(--color-cream);
+}
+
+.rdp-root .rdp-range_middle .rdp-day_button {
+  border-color: transparent;
+}
+
+.rdp-root .rdp-dropdown {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+
+.rdp-root .rdp-dropdown_root {
+  min-width: 7rem;
+}
+
+.rdp-root .rdp-dropdown_root .rdp-caption_label {
+  width: 100%;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0 0.75rem;
+  background-color: color-mix(in oklab, var(--color-honey) 18%, transparent);
+}
+
+.rdp-root .rdp-has_entries:not(.rdp-disabled) .rdp-day_button {
+  position: relative;
+  font-weight: 700;
+}
+
+.rdp-root .rdp-has_entries:not(.rdp-disabled) .rdp-day_button::after {
+  content: '';
+  position: absolute;
+  bottom: 0.2rem;
+  left: 50%;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 400px) {
+  .rdp-root {
+    --rdp-day-height: 2.1rem;
+    --rdp-day-width: 2.1rem;
+    --rdp-day_button-height: 1.95rem;
+    --rdp-day_button-width: 1.95rem;
+  }
+}
